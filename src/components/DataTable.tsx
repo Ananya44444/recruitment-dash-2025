@@ -183,6 +183,10 @@ export default function DataTable({
                       <div className="text-gray-400">College ID</div>
                       <div className="text-white truncate font-mono">{item.college_id}</div>
                     </div>
+                    <div className="col-span-2 rounded-md bg-gray-900 border border-gray-800 px-3 py-2">
+                      <div className="text-gray-400">About</div>
+                      <div className="text-white">{item.about}</div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -220,56 +224,76 @@ export default function DataTable({
             {data.map((item) => {
               const itemId = item._id.toString();
               return (
-                <tr key={itemId} className="hover:bg-gray-800">
-                  <td className="px-3 py-4">
-                    <div className="flex items-center">
-                      <div className="flex-shrink-0 h-8 w-8">
-                        <div className="h-8 w-8 rounded-full bg-gradient-to-br from-lime-500 to-lime-600 flex items-center justify-center shadow-lg">
-                          <span className="text-xs font-medium text-white">
-                            {item.name.charAt(0).toUpperCase()}
-                          </span>
+                <>
+                  <tr key={itemId} className="hover:bg-gray-800">
+                    <td className="px-3 py-4">
+                      <div className="flex items-center">
+                        <div className="flex-shrink-0 h-8 w-8">
+                          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-lime-500 to-lime-600 flex items-center justify-center shadow-lg">
+                            <span className="text-xs font-medium text-white">
+                              {item.name.charAt(0).toUpperCase()}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="ml-3 min-w-0 flex-1">
+                          <div className="text-sm font-medium text-white truncate">
+                            {item.name}
+                          </div>
+                          <div className="text-xs text-gray-400 truncate">
+                            {truncateText(item.about, 40)}
+                          </div>
+                          {item.about.length > 40 && (
+                            <button
+                              onClick={() => setExpanded((prev) => ({ ...prev, [itemId]: !prev[itemId] }))}
+                              className="text-xs text-lime-400 hover:text-lime-300 mt-1 inline-flex items-center"
+                            >
+                              {expanded[itemId] ? "Read less" : "Read more"}
+                            </button>
+                          )}
                         </div>
                       </div>
-                      <div className="ml-3 min-w-0 flex-1">
-                        <div className="text-sm font-medium text-white truncate">
-                          {item.name}
-                        </div>
-                        <div className="text-xs text-gray-400 truncate">
-                          {truncateText(item.about, 40)}
-                        </div>
+                    </td>
+                    <td className="px-3 py-4 hidden md:table-cell">
+                      <div className="text-sm text-white truncate">
+                        {item.email}
                       </div>
-                    </div>
-                  </td>
-                  <td className="px-3 py-4 hidden md:table-cell">
-                    <div className="text-sm text-white truncate">
-                      {item.email}
-                    </div>
-                    <div className="text-xs text-gray-400">
-                      {item.whatsapp_number}
-                    </div>
-                  </td>
-                  <td className="px-3 py-4">
-                    <span
-                      className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getYearBadgeColor(
-                        item.year_of_study
-                      )}`}>
-                      {item.year_of_study}
-                    </span>
-                  </td>
-                  <td className="px-3 py-4">
-                    <span className="text-sm text-white">{item.branch}</span>
-                  </td>
-                  <td className="px-3 py-4 hidden lg:table-cell">
-                    <div className="text-xs text-white font-mono truncate">
-                      {item.college_id}
-                    </div>
-                  </td>
-                  <td className="px-3 py-4 hidden sm:table-cell">
-                    <div className="text-xs text-gray-400">
-                      {formatDate(item.createdAt)}
-                    </div>
-                  </td>
-                </tr>
+                      <div className="text-xs text-gray-400">
+                        {item.whatsapp_number}
+                      </div>
+                    </td>
+                    <td className="px-3 py-4">
+                      <span
+                        className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getYearBadgeColor(
+                          item.year_of_study
+                        )}`}>
+                        {item.year_of_study}
+                      </span>
+                    </td>
+                    <td className="px-3 py-4">
+                      <span className="text-sm text-white">{item.branch}</span>
+                    </td>
+                    <td className="px-3 py-4 hidden lg:table-cell">
+                      <div className="text-xs text-white font-mono truncate">
+                        {item.college_id}
+                      </div>
+                    </td>
+                    <td className="px-3 py-4 hidden sm:table-cell">
+                      <div className="text-xs text-gray-400">
+                        {formatDate(item.createdAt)}
+                      </div>
+                    </td>
+                  </tr>
+                  {expanded[itemId] && (
+                    <tr key={`${itemId}-expanded`} className="bg-gray-900">
+                      <td colSpan={6} className="px-3 py-4">
+                        <div className="text-xs">
+                          <div className="font-medium text-gray-400 mb-1">Full Bio:</div>
+                          <div className="text-white">{item.about}</div>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </>
               );
             })}
           </tbody>
